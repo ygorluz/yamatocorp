@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como garantir benefício fiscal para crianças com marca-passo? - Yamato Corp</title>
+    <meta name="description" content="Ter um crian&ccedil;a com marca-passo em casa pode trazer muitos desafios para a fam&iacute;lia. Al&eacute;m das quest&otilde;es m&eacute;dicas e emocionais, su">
+    
+    
+    <link rel="canonical" href="https://yamatocorp.com.br/como-garantir-beneficio-fiscal-para-criancas-com-marca-passo/" />
+    
+    
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #c4170c !important;
+            --accent-hover: #9c1209 !important;
+            --accent-dark: #750d07 !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <span style="font-family: var(--font-heading-serif); font-weight: 900; font-size: 1.5rem;">gshow</span>
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Yamato Corp
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/dicas/" style="color:#ffffff;">Dicas</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/cultura-pop-e-manga/">Cultura Pop e Mangá</a>
+        
+            <a href="/categoria/desafios-e-jogos/">Desafios e Jogos</a>
+        
+            <a href="/categoria/dicas/">Dicas</a>
+        
+            <a href="/categoria/mercado-de-arte/">Mercado de Arte</a>
+        
+            <a href="/categoria/presentes/">Presentes</a>
+        
+            <a href="/categoria/public/">Public</a>
+        
+            <a href="/categoria/tecnologia-e-ferramentas/">Tecnologia e Ferramentas</a>
+        
+            <a href="/categoria/tutoriais-e-aulas/">Tutoriais e Aulas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Como garantir benefício fiscal para crianças com marca-passo?</h1>
+            
+            
+                <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 2rem; line-height: 1.5;">Ter um crian&ccedil;a com marca-passo em casa pode trazer muitos desafios para a fam&iacute;lia. Al&eacute;m das quest&otilde;es m&eacute;dicas e emocionais, su</p>
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/yuri-kawasaki/" style="color: var(--accent-color);">Yuri Kawasaki</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-12-23" style="color: var(--text-muted);">
+                        23/12/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/como-garantir-beneficio-fiscal-para-criancas-com-marca-passo.jpg" alt="Como garantir benefício fiscal para crianças com marca-passo?">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>Ter um <strong>crian&ccedil;a com marca-passo</strong> em casa pode trazer muitos desafios para a fam&iacute;lia. Al&eacute;m das quest&otilde;es m&eacute;dicas e emocionais, surgem tamb&eacute;m preocupa&ccedil;&otilde;es financeiras. Felizmente, a legisla&ccedil;&atilde;o brasileira prev&ecirc; direitos e benef&iacute;cios fiscais que podem aliviar o peso dos custos relacionados a tratamentos, aparelhos e cuidados especiais. Com o conhecimento adequado, &eacute; poss&iacute;vel garantir esses benef&iacute;cios e proporcionar uma melhor qualidade de vida para a crian&ccedil;a.</p>
+<p>Este texto traz informa&ccedil;&otilde;es detalhadas sobre os direitos fiscais para crian&ccedil;as portadoras de marca-passo, os procedimentos para solicitar isen&ccedil;&atilde;o de impostos, documentos necess&aacute;rios, e dicas para assegurar que a fam&iacute;lia usufrua plenamente desses benef&iacute;cios legais.</p>
+<p>---</p>
+<h2>O Que &Eacute; Um Marca-Passo E Por Que Ele &Eacute; Importante?</h2>
+<p>O <strong>marca-passo</strong> &eacute; um dispositivo eletr&ocirc;nico implantado no corpo para regular o ritmo card&iacute;aco quando o cora&ccedil;&atilde;o apresenta problemas para manter um batimento normal. &Eacute; comum em pacientes com arritmias severas, insufici&ecirc;ncia card&iacute;aca ou bloqueios card&iacute;acos. Em crian&ccedil;as, o uso do marca-passo pode ser ainda mais delicado, pois requer acompanhamento constante e cuidados especiais.</p>
+<p>O custo do aparelho, das consultas m&eacute;dicas, dos exames e dos medicamentos pode ser alto, tornando a assist&ecirc;ncia fiscal uma ajuda essencial.</p>
+<p>---</p>
+<h2>Benef&iacute;cios Fiscais Para Crian&ccedil;as Com Marca-Passo: Quais S&atilde;o?</h2>
+<p>Existem diferentes tipos de <strong>benef&iacute;cios fiscais</strong> dispon&iacute;veis para fam&iacute;lias que cuidam de crian&ccedil;as com necessidades especiais, incluindo aquelas com marca-passo. Entre os principais, destacam-se:</p>
+<h3>Isen&ccedil;&atilde;o de Imposto de Renda</h3>
+<p>Pais ou respons&aacute;veis podem solicitar isen&ccedil;&atilde;o de Imposto de Renda (IR) sobre os rendimentos recebidos, caso a crian&ccedil;a seja dependente e possua defici&ecirc;ncia comprovada. A legisla&ccedil;&atilde;o brasileira permite isen&ccedil;&atilde;o para pessoas com doen&ccedil;as graves, incluindo cardiopatias, desde que comprovadas por laudo m&eacute;dico.</p>
+<h3>Isen&ccedil;&atilde;o de Imposto sobre Produtos Industrializados (IPI)</h3>
+<p>Na compra de ve&iacute;culos adaptados ou espec&iacute;ficos para portadores de necessidades especiais, a isen&ccedil;&atilde;o do IPI pode reduzir consideravelmente o valor do ve&iacute;culo. Embora menos comum para crian&ccedil;as com marca-passo, em alguns casos, se a fam&iacute;lia precisar adquirir ve&iacute;culo adaptado, esse benef&iacute;cio pode ser aplicado.</p>
+<h3>Isen&ccedil;&atilde;o de Imposto sobre Circula&ccedil;&atilde;o de Mercadorias e Servi&ccedil;os (ICMS)</h3>
+<p>Alguns estados concedem isen&ccedil;&atilde;o de ICMS para compra de produtos relacionados ao tratamento da crian&ccedil;a, como equipamentos m&eacute;dicos, medicamentos e pr&oacute;teses.</p>
+<h3>Isen&ccedil;&atilde;o de IPVA</h3>
+<p>Ve&iacute;culos registrados em nome da pessoa com defici&ecirc;ncia podem ter isen&ccedil;&atilde;o do Imposto sobre a Propriedade de Ve&iacute;culos Automotores (IPVA), dependendo da legisla&ccedil;&atilde;o estadual.</p>
+<h3>Isen&ccedil;&atilde;o na compra de medicamentos e aparelhos m&eacute;dicos</h3>
+<p>Em algumas regi&otilde;es, medicamentos e aparelhos necess&aacute;rios para o tratamento podem ser adquiridos sem impostos, reduzindo custos.</p>
+<p>---</p>
+<h2>Como Comprovar O Direito Ao Benef&iacute;cio Fiscal Para Crian&ccedil;as Com Marca-Passo?</h2>
+<p>Para garantir os benef&iacute;cios fiscais, &eacute; fundamental comprovar que a crian&ccedil;a possui uma necessidade especial que se enquadra na legisla&ccedil;&atilde;o vigente. Isso &eacute; feito por meio de documenta&ccedil;&atilde;o m&eacute;dica oficial e processos administrativos.</p>
+<h3>Laudo m&eacute;dico detalhado</h3>
+<p>O documento mais importante &eacute; o <strong>laudo m&eacute;dico oficial</strong>, emitido por um especialista, que comprove a condi&ccedil;&atilde;o da crian&ccedil;a e a necessidade do marca-passo. Esse laudo deve conter:</p>
+<p>- Diagn&oacute;stico cl&iacute;nico detalhado</p>
+<p>- CID (Classifica&ccedil;&atilde;o Internacional de Doen&ccedil;as)</p>
+<p>- Indica&ccedil;&atilde;o da necessidade do dispositivo eletr&ocirc;nico</p>
+<p>- Assinatura e registro do m&eacute;dico respons&aacute;vel</p>
+<h3>Documenta&ccedil;&atilde;o complementar</h3>
+<p>Al&eacute;m do laudo, podem ser exigidos documentos como:</p>
+<p>- Certid&atilde;o de nascimento da crian&ccedil;a</p>
+<p>- RG e CPF dos pais ou respons&aacute;veis</p>
+<p>- Comprovantes de resid&ecirc;ncia</p>
+<p>- Documentos do equipamento implantado (nota fiscal, laudo t&eacute;cnico)</p>
+<p>---</p>
+<h2>Passo A Passo Para Solicitar A Isen&ccedil;&atilde;o Fiscal</h2>
+<p>Garantir o benef&iacute;cio fiscal envolve um processo burocr&aacute;tico que requer aten&ccedil;&atilde;o aos detalhes para evitar atrasos ou negativas. A seguir, um guia b&aacute;sico para solicitar a isen&ccedil;&atilde;o:</p>
+<h3>1. Obtenha o laudo m&eacute;dico oficial</h3>
+<p>Agende consulta com cardiologista ou especialista que acompanha a crian&ccedil;a e solicite o laudo. Certifique-se que est&aacute; completo e atualizado.</p>
+<h3>2. Junte toda a documenta&ccedil;&atilde;o necess&aacute;ria</h3>
+<p>Re&uacute;na documentos pessoais, comprovantes e notas fiscais relacionadas ao marca-passo e tratamento.</p>
+<h3>3. Procure o &oacute;rg&atilde;o respons&aacute;vel</h3>
+<p>Dependendo do benef&iacute;cio, a solicita&ccedil;&atilde;o pode ser feita em:</p>
+<p>- Receita Federal (para Imposto de Renda)</p>
+<p>- Secretaria da Fazenda Estadual (para ICMS e IPVA)</p>
+<p>- INSS (em casos espec&iacute;ficos de benef&iacute;cio previdenci&aacute;rio)</p>
+<h3>4. Preencha os formul&aacute;rios e protocole o pedido</h3>
+<p>Cada &oacute;rg&atilde;o tem seus formul&aacute;rios espec&iacute;ficos. Preencha-os corretamente e protocole o pedido com toda a documenta&ccedil;&atilde;o.</p>
+<h3>5. Acompanhe o processo</h3>
+<p>Mantenha contato com o &oacute;rg&atilde;o para verificar o andamento e, se necess&aacute;rio, forne&ccedil;a documentos adicionais.</p>
+<p>---</p>
+<h2>Direitos Adicionais Que Podem Beneficiar Crian&ccedil;as Com Marca-Passo</h2>
+<p>Al&eacute;m dos benef&iacute;cios fiscais, fam&iacute;lias podem ter acesso a outros direitos importantes que ajudam na assist&ecirc;ncia e no tratamento da crian&ccedil;a.</p>
+<h3>Benef&iacute;cio de Presta&ccedil;&atilde;o Continuada (BPC)</h3>
+<p>O BPC &eacute; um benef&iacute;cio assistencial pago pelo INSS para pessoas com defici&ecirc;ncia de baixa renda. Crian&ccedil;as com marca-passo que comprovem incapacidade e situa&ccedil;&atilde;o econ&ocirc;mica podem solicitar esse benef&iacute;cio.</p>
+<h3>Atendimento priorit&aacute;rio</h3>
+<p>Portadores de necessidades especiais t&ecirc;m direito a atendimento priorit&aacute;rio em servi&ccedil;os p&uacute;blicos e privados, como sa&uacute;de, educa&ccedil;&atilde;o e transporte.</p>
+<h3>Educa&ccedil;&atilde;o inclusiva</h3>
+<p>A legisla&ccedil;&atilde;o garante o direito &agrave; educa&ccedil;&atilde;o adequada e inclusiva, com adapta&ccedil;&otilde;es necess&aacute;rias para crian&ccedil;as com limita&ccedil;&otilde;es f&iacute;sicas ou de sa&uacute;de.</p>
+<p>---</p>
+<h2>Dicas Importantes Para Facilitar A Obten&ccedil;&atilde;o Do Benef&iacute;cio</h2>
+<h3>Mantenha a documenta&ccedil;&atilde;o sempre atualizada</h3>
+<p>Laudos m&eacute;dicos e documentos pessoais devem estar em dia. Laudos muito antigos podem ser recusados.</p>
+<h3>Busque apoio de profissionais especializados</h3>
+<p>Advogados, assistentes sociais e contadores com experi&ecirc;ncia em direitos de pessoas com defici&ecirc;ncia podem ajudar na organiza&ccedil;&atilde;o do processo.</p>
+<h3>Informe-se sobre as legisla&ccedil;&otilde;es estaduais</h3>
+<p>Cada estado pode ter regras espec&iacute;ficas para isen&ccedil;&otilde;es de impostos como ICMS e IPVA.</p>
+<h3>Utilize recursos digitais</h3>
+<p>Muitos &oacute;rg&atilde;os j&aacute; oferecem servi&ccedil;os online para solicita&ccedil;&atilde;o e acompanhamento dos benef&iacute;cios fiscais.</p>
+<p>---</p>
+<h2>Cuidados Com A Sa&uacute;de Financeira Da Fam&iacute;lia</h2>
+<p>Al&eacute;m dos benef&iacute;cios fiscais, &eacute; importante que as fam&iacute;lias mantenham um planejamento financeiro para lidar com os custos do tratamento da crian&ccedil;a com marca-passo. Algumas recomenda&ccedil;&otilde;es incluem:</p>
+<p>- Avaliar planos de sa&uacute;de que cubram procedimentos card&iacute;acos e exames</p>
+<p>- Pesquisar pre&ccedil;os e fornecedores de medicamentos e equipamentos</p>
+<p>- Buscar grupos de apoio e associa&ccedil;&otilde;es que ofere&ccedil;am suporte e informa&ccedil;&otilde;es</p>
+<p>- Considerar o aux&iacute;lio de um profissional para organiza&ccedil;&atilde;o or&ccedil;ament&aacute;ria</p>
+<p>---</p>
+<h2>A Import&acirc;ncia Do Apoio Psicol&oacute;gico E Social</h2>
+<p>Cuidar de uma crian&ccedil;a com marca-passo envolve tamb&eacute;m aspectos emocionais e sociais. O estresse financeiro e as preocupa&ccedil;&otilde;es di&aacute;rias podem impactar a sa&uacute;de mental da fam&iacute;lia.</p>
+<p>Organiza&ccedil;&otilde;es de apoio, grupos de pais e profissionais de psicologia podem oferecer suporte essencial para enfrentar esses desafios com mais tranquilidade.</p>
+<p>---</p>
+<h2>Marcapasso Isen&ccedil;&atilde;o De Imposto: Uma Oportunidade Legal Para Aliviar Custos</h2>
+<p>A express&atilde;o <a href="https://neilaldenadv.com/marcapasso-da-isencao-de-imposto-de-renda/"><strong>marcapasso isen&ccedil;&atilde;o de imposto</strong></a> &eacute; uma chave para que pais e respons&aacute;veis entendam que existem benef&iacute;cios legais que reduzem ou eliminam tributos sobre equipamentos m&eacute;dicos e tratamentos relacionados ao uso do marca-passo. Aproveitar esses direitos &eacute; fundamental para garantir que os cuidados necess&aacute;rios sejam acess&iacute;veis e que a crian&ccedil;a tenha o melhor suporte poss&iacute;vel.</p>
+<p>---</p>
+<h2>Considera&ccedil;&otilde;es Finais</h2>
+<p>Garantir o benef&iacute;cio fiscal para crian&ccedil;as com marca-passo &eacute; um direito que pode fazer grande diferen&ccedil;a na vida das fam&iacute;lias. Com informa&ccedil;&atilde;o, organiza&ccedil;&atilde;o e apoio adequado, &eacute; poss&iacute;vel superar barreiras burocr&aacute;ticas e financeiras, assegurando melhores condi&ccedil;&otilde;es de tratamento e qualidade de vida para a crian&ccedil;a.</p>
+<p>A busca pelo conhecimento sobre os direitos e a correta utiliza&ccedil;&atilde;o dos benef&iacute;cios fiscais s&atilde;o passos essenciais para qualquer fam&iacute;lia que enfrenta essa realidade. A responsabilidade social e o amparo legal caminham juntos para oferecer um futuro mais justo e saud&aacute;vel.</p>
+<p>---</p>
+<h2>Perguntas Frequentes (Faq)</h2>
+<h3>Quais doen&ccedil;as card&iacute;acas d&atilde;o direito &agrave; isen&ccedil;&atilde;o de impostos?</h3>
+<p>Doen&ccedil;as como <strong>insufici&ecirc;ncia card&iacute;aca grave</strong>, arritmias severas, bloqueios card&iacute;acos e outras que exigem marca-passo podem ser enquadradas para isen&ccedil;&atilde;o, desde que comprovadas por laudo m&eacute;dico.</p>
+<h3>Posso solicitar a isen&ccedil;&atilde;o de imposto em qualquer estado?</h3>
+<p>Sim, mas as regras para benef&iacute;cios como ICMS e IPVA variam de estado para estado. &Eacute; importante consultar a legisla&ccedil;&atilde;o local.</p>
+<h3>O benef&iacute;cio fiscal pode ser solicitado para qualquer tipo de marca-passo?</h3>
+<p>Sim, desde que o aparelho seja essencial para o tratamento da crian&ccedil;a e haja comprova&ccedil;&atilde;o m&eacute;dica.</p>
+<h3>Quanto tempo demora para obter a isen&ccedil;&atilde;o?</h3>
+<p>O prazo varia conforme o &oacute;rg&atilde;o e a complexidade do processo, podendo levar de semanas a meses.</p>
+<p>---</p>
+<p>Garantir os direitos fiscais e sociais &eacute; uma forma de cuidar n&atilde;o s&oacute; da sa&uacute;de f&iacute;sica, mas tamb&eacute;m do bem-estar financeiro e emocional das crian&ccedil;as com marca-passo e suas fam&iacute;lias. A informa&ccedil;&atilde;o correta &eacute; o primeiro passo para garantir esse amparo.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            Powered by Ankars
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>

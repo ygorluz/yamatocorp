@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia completo para o transporte dos daminhas e pajens - Yamato Corp</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://yamatocorp.com.br/guia-completo-para-o-transporte-dos-daminhas-e-pajens/" />
+    
+    
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #c4170c !important;
+            --accent-hover: #9c1209 !important;
+            --accent-dark: #750d07 !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <span style="font-family: var(--font-heading-serif); font-weight: 900; font-size: 1.5rem;">gshow</span>
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Yamato Corp
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/dicas/" style="color:#ffffff;">Dicas</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/cultura-pop-e-manga/">Cultura Pop e Mangá</a>
+        
+            <a href="/categoria/desafios-e-jogos/">Desafios e Jogos</a>
+        
+            <a href="/categoria/dicas/">Dicas</a>
+        
+            <a href="/categoria/mercado-de-arte/">Mercado de Arte</a>
+        
+            <a href="/categoria/presentes/">Presentes</a>
+        
+            <a href="/categoria/public/">Public</a>
+        
+            <a href="/categoria/tecnologia-e-ferramentas/">Tecnologia e Ferramentas</a>
+        
+            <a href="/categoria/tutoriais-e-aulas/">Tutoriais e Aulas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Guia completo para o transporte dos daminhas e pajens</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/yuri-kawasaki/" style="color: var(--accent-color);">Yuri Kawasaki</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-11-09" style="color: var(--text-muted);">
+                        09/11/2026 12:07
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/guia-completo-para-o-transporte-dos-daminhas-e-pajens.webp?v=1794226046" alt="Guia completo para o transporte dos daminhas e pajens">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>O papel das <strong>daminhas e pajens</strong> em uma cerim&ocirc;nia de casamento &eacute; fundamental para criar momentos inesquec&iacute;veis e trazer um toque de charme e ternura ao evento. Al&eacute;m do cuidado com a escolha das roupas e acess&oacute;rios, a log&iacute;stica para o transporte dessas crian&ccedil;as merece aten&ccedil;&atilde;o especial, garantindo conforto, seguran&ccedil;a e pontualidade. Um detalhe que tem se tornado cada vez mais popular &eacute; o uso da <a href="https://parisvegasbr.com.br/blog/limousine-para-casamento-elegancia-glamour-e-a-experiencia-inesquecivel-do-seu-grande-dia/" target="_blank" rel="noopener">limousine para casamento</a> para transportar esses pequenos, proporcionando um toque de eleg&acirc;ncia e exclusividade ao cortejo.</p>
+<p>Organizar o transporte dos pequenos pode parecer simples, mas envolve planejamento detalhado para evitar imprevistos, pois eles precisam chegar relaxados e prontos para cumprir seu papel com alegria. Este guia completo oferece orienta&ccedil;&otilde;es essenciais para garantir que o deslocamento das daminhas e pajens seja tranquilo e eficiente, desde a escolha do ve&iacute;culo at&eacute; dicas para a seguran&ccedil;a e conforto durante o trajeto.</p>
+<h2>A Import&acirc;ncia Do Transporte Adequado Para Daminhas E Pajens</h2>
+<p>As daminhas e os pajens t&ecirc;m uma fun&ccedil;&atilde;o simb&oacute;lica e visual importante na cerim&ocirc;nia. Eles costumam abrir o caminho para os noivos, distribuir p&eacute;talas ou carregar alian&ccedil;as, e sua presen&ccedil;a &eacute; um momento que emociona os convidados. Por isso, garantir que eles cheguem ao local da cerim&ocirc;nia de forma segura, confort&aacute;vel e no tempo certo &eacute; crucial para o sucesso do evento.</p>
+<p>Al&eacute;m disso, crian&ccedil;as pequenas podem ficar facilmente estressadas ou cansadas com deslocamentos longos ou desconfort&aacute;veis, o que pode comprometer a performance durante a cerim&ocirc;nia. Um transporte adequado ajuda a minimizar o nervosismo, manter o bom humor e preservar a energia dos pequenos.</p>
+<h2>Como Escolher O Ve&iacute;culo Ideal Para O Transporte Das Crian&ccedil;as</h2>
+<p>Existem diversas op&ccedil;&otilde;es para o transporte dos daminhas e pajens, e a escolha do ve&iacute;culo deve levar em considera&ccedil;&atilde;o alguns pontos importantes:</p>
+<h3>Capacidade e conforto</h3>
+<p>Como as crian&ccedil;as costumam estar acompanhadas por um respons&aacute;vel, o ve&iacute;culo deve ter espa&ccedil;o suficiente para acomodar todos com conforto. Ve&iacute;culos muito pequenos podem causar desconforto ou at&eacute; mesmo riscos.</p>
+<h3>Seguran&ccedil;a</h3>
+<p>A seguran&ccedil;a &eacute; prioridade m&aacute;xima. O ve&iacute;culo deve dispor de cintos de seguran&ccedil;a adequados para crian&ccedil;as e estar em perfeito estado de conserva&ccedil;&atilde;o. Verifique se o motorista &eacute; habilitado para transportar passageiros, especialmente crian&ccedil;as.</p>
+<h3>Estilo e eleg&acirc;ncia</h3>
+<p>O transporte tamb&eacute;m &eacute; parte do visual e da atmosfera do casamento. Muitas vezes, usar um carro com design elegante, como uma <strong>limousine</strong>, valoriza a entrada e contribui para fotos memor&aacute;veis. Al&eacute;m disso, esse tipo de ve&iacute;culo oferece conforto extra, o que &eacute; ideal para os pequenos.</p>
+<h3>Facilidade de acesso</h3>
+<p>Crian&ccedil;as precisam de facilidade para entrar e sair dos carros, evitando escadas ou ve&iacute;culos muito altos. A praticidade &eacute; um fator que deve ser sempre considerado.</p>
+<h2>Op&ccedil;&otilde;es Populares De Transporte Para Daminhas E Pajens</h2>
+<h3>Vans ou micro-&ocirc;nibus</h3>
+<p>Ideal para grupos maiores, esses ve&iacute;culos permitem que daminhas, pajens e acompanhantes viajem juntos, facilitando a organiza&ccedil;&atilde;o e garantindo que todos cheguem ao mesmo tempo. S&atilde;o espa&ccedil;osos, seguros e geralmente possuem ar-condicionado.</p>
+<h3>Carros de luxo</h3>
+<p>Modelos como sed&atilde;s ou SUVs de luxo combinam conforto e sofistica&ccedil;&atilde;o. Podem acomodar grupos pequenos e s&atilde;o mais f&aacute;ceis de estacionar em locais apertados.</p>
+<h3>Limousines</h3>
+<p>As limousines oferecem uma experi&ecirc;ncia diferenciada, com espa&ccedil;o interno amplo, assentos confort&aacute;veis e amenidades como sistema de som e ilumina&ccedil;&atilde;o especial. S&atilde;o perfeitas para transformar o transporte em um momento especial para as crian&ccedil;as.</p>
+<h3>Carros antigos ou tem&aacute;ticos</h3>
+<p>Para casamentos com temas espec&iacute;ficos, ve&iacute;culos antigos ou decorados podem acrescentar um charme extra ao cortejo. Essa op&ccedil;&atilde;o agrada especialmente quando o casamento tem uma pegada vintage ou rom&acirc;ntica.</p>
+<h2>Planejamento Do Transporte: Hor&aacute;rios E Log&iacute;stica</h2>
+<h3>Defini&ccedil;&atilde;o do hor&aacute;rio de sa&iacute;da</h3>
+<p>Planejar o hor&aacute;rio de sa&iacute;da &eacute; fundamental para evitar atrasos. Considere o tempo necess&aacute;rio para o trajeto, poss&iacute;veis imprevistos no tr&acirc;nsito e o tempo para as crian&ccedil;as se prepararem antes de entrar na cerim&ocirc;nia.</p>
+<h3>Ponto de encontro e percurso</h3>
+<p>Estabele&ccedil;a um ponto de encontro que seja f&aacute;cil de acessar para todos os envolvidos e que ofere&ccedil;a seguran&ccedil;a para as crian&ccedil;as. Se for poss&iacute;vel, escolha um percurso que minimize o tempo de deslocamento e evite ruas movimentadas ou com obras.</p>
+<h3>Respons&aacute;veis pelo acompanhamento</h3>
+<p>Mesmo que um motorista profissional esteja &agrave; disposi&ccedil;&atilde;o, &eacute; importante que daminhas e pajens estejam acompanhados por um adulto respons&aacute;vel, que possa cuidar de eventuais necessidades durante o trajeto.</p>
+<h3>Comunica&ccedil;&atilde;o com os pais</h3>
+<p>Mantenha os pais informados sobre os hor&aacute;rios e o local de embarque e desembarque dos pequenos, para evitar confus&otilde;es e garantir que todos estejam preparados.</p>
+<h2>Dicas Para O Conforto E Bem-Estar Das Crian&ccedil;as Durante O Transporte</h2>
+<h3>Roupas adequadas</h3>
+<p>As roupas das daminhas e pajens devem ser confort&aacute;veis para o trajeto, evitando tecidos muito pesados ou apertados que possam causar desconforto. Leve um casaco ou manta para o caso de varia&ccedil;&otilde;es de temperatura.</p>
+<h3>Lanches e hidrata&ccedil;&atilde;o</h3>
+<p>Oferecer um lanche leve antes do embarque e manter uma garrafinha de &aacute;gua por perto ajuda a manter a energia e o bom humor das crian&ccedil;as.</p>
+<h3>Entretenimento</h3>
+<p>Leve brinquedos, livros ou tablets com jogos educativos para que as crian&ccedil;as possam se distrair durante o trajeto, principalmente se for longo.</p>
+<h3>Banheiro antes do embarque</h3>
+<p>Certifique-se de que as crian&ccedil;as usem o banheiro antes de entrar no ve&iacute;culo para evitar contratempos durante o percurso.</p>
+<h2>Seguran&ccedil;a No Transporte Das Daminhas E Pajens</h2>
+<h3>Uso correto das cadeirinhas</h3>
+<p>De acordo com as normas de tr&acirc;nsito, crian&ccedil;as devem ser transportadas em cadeirinhas apropriadas para a idade e peso. Verifique se o ve&iacute;culo disponibiliza esses equipamentos e se est&atilde;o instalados corretamente.</p>
+<h3>Motoristas experientes</h3>
+<p>Contrate motoristas com experi&ecirc;ncia no transporte de crian&ccedil;as e que conhe&ccedil;am bem o trajeto. Motoristas profissionais costumam ser mais cuidadosos e preparados para lidar com imprevistos.</p>
+<h3>Planejamento contra imprevistos</h3>
+<p>Tenha um plano B para o caso de atrasos ou problemas com o ve&iacute;culo. Isso inclui contatos de emerg&ecirc;ncia e transporte alternativo.</p>
+<h2>Como Organizar O Transporte No Dia Do Casamento</h2>
+<h3>Check-list para o dia</h3>
+<p>- Confirmar hor&aacute;rio e local de embarque com o motorista</p>
+<p>- Verificar se as cadeirinhas est&atilde;o instaladas e seguras</p>
+<p>- Preparar kits de emerg&ecirc;ncia com rem&eacute;dios, len&ccedil;os e &aacute;gua</p>
+<p>- Informar os respons&aacute;veis sobre qualquer mudan&ccedil;a de &uacute;ltima hora</p>
+<h3>Ensaios e ajustes</h3>
+<p>Se poss&iacute;vel, fa&ccedil;a um ensaio com as crian&ccedil;as para que elas se familiarizem com o ve&iacute;culo e entendam o que vai acontecer. Isso ajuda a reduzir a ansiedade e facilita o andamento do evento.</p>
+<h3>Coordena&ccedil;&atilde;o com a equipe do casamento</h3>
+<p>Mantenha uma comunica&ccedil;&atilde;o aberta com cerimonialistas e outros profissionais para que todos estejam alinhados quanto ao transporte e aos hor&aacute;rios.</p>
+<h2>Benef&iacute;cios Da Escolha De Um Transporte Sofisticado Para Os Pequenos</h2>
+<p>Investir em um transporte diferenciado para daminhas e pajens oferece diversas vantagens:</p>
+<p>- <strong>Conforto superior:</strong> ve&iacute;culos espa&ccedil;osos e equipados garantem uma viagem tranquila.</p>
+<p>- <strong>Seguran&ccedil;a refor&ccedil;ada:</strong> empresas especializadas costumam ter protocolos rigorosos.</p>
+<p>- <strong>Estilo e eleg&acirc;ncia:</strong> o transporte tamb&eacute;m faz parte do visual do casamento, contribuindo para fotos e v&iacute;deos memor&aacute;veis.</p>
+<p>- <strong>Experi&ecirc;ncia inesquec&iacute;vel:</strong> transforma o momento em algo especial para as crian&ccedil;as, que se sentem protagonistas.</p>
+<h2>Empresas Especializadas: Como Escolher A Melhor Op&ccedil;&atilde;o</h2>
+<h3>Avalia&ccedil;&atilde;o de reputa&ccedil;&atilde;o e experi&ecirc;ncia</h3>
+<p>Procure empresas com boas avalia&ccedil;&otilde;es e experi&ecirc;ncia comprovada no transporte para casamentos, especialmente com crian&ccedil;as.</p>
+<h3>Verifica&ccedil;&atilde;o de documenta&ccedil;&atilde;o</h3>
+<p>Confirme se a empresa possui todas as licen&ccedil;as e seguros necess&aacute;rios para o transporte de passageiros.</p>
+<h3>Equipamentos e ve&iacute;culos dispon&iacute;veis</h3>
+<p>Pe&ccedil;a para conhecer os ve&iacute;culos e verificar se disp&otilde;em de cadeirinhas, cintos de seguran&ccedil;a e outros itens essenciais.</p>
+<h3>Flexibilidade e atendimento personalizado</h3>
+<p>Empresas que oferecem atendimento personalizado costumam se adaptar melhor &agrave;s necessidades espec&iacute;ficas do evento.</p>
+<h2>Considera&ccedil;&otilde;es Finais</h2>
+<p>O transporte dos daminhas e pajens &eacute; um aspecto que merece aten&ccedil;&atilde;o especial no planejamento do casamento. Escolher um ve&iacute;culo adequado, garantir seguran&ccedil;a e conforto, al&eacute;m de prever toda a log&iacute;stica, contribui para que esses pequenos protagonistas tenham uma experi&ecirc;ncia agrad&aacute;vel e memor&aacute;vel. Com organiza&ccedil;&atilde;o e cuidado, o momento da entrada se torna ainda mais encantador, deixando uma marca positiva para os noivos e convidados.</p>
+<p>A escolha do transporte ideal, aliado ao acompanhamento respons&aacute;vel e &agrave; prepara&ccedil;&atilde;o pr&eacute;via, transforma esse detalhe em um diferencial que agrega charme e praticidade ao grande dia. Seja optando por op&ccedil;&otilde;es tradicionais ou por solu&ccedil;&otilde;es mais sofisticadas, o importante &eacute; que as crian&ccedil;as se sintam especiais, seguras e felizes durante todo o percurso.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            Powered by Ankars
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
